@@ -277,7 +277,11 @@ void Gencore::consensus(){
         mProperClustersFinished = true;
         finishConsensus(mProperClusters);
     }
-    
+
+    // Flush any reads remaining in mOutSet so that mPostStats is fully populated
+    // before report() is called
+    outputOutSet();
+
     //finishConsensus(mUnProperClusters);
 
     bam_destroy1(b);
